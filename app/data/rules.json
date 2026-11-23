@@ -1,0 +1,908 @@
+[
+  {
+    "id": "R01",
+    "group": "Первичная оценка",
+    "title": "Права подтверждены",
+    "when": {
+      "fact": "rights",
+      "op": "eq",
+      "value": "confirmed"
+    },
+    "then": {
+      "rights_state": "ready"
+    },
+    "explanation": "По введённым сведениям правовых препятствий для постановки нет.",
+    "action": ""
+  },
+  {
+    "id": "R02",
+    "group": "Первичная оценка",
+    "title": "Права ещё оформляются",
+    "when": {
+      "fact": "rights",
+      "op": "eq",
+      "value": "pending"
+    },
+    "then": {
+      "rights_state": "pending"
+    },
+    "explanation": "Ожидание разрешения является устранимым препятствием, но пока не позволяет считать постановку готовой.",
+    "action": "Завершите оформление всех необходимых прав и повторите оценку."
+  },
+  {
+    "id": "R03",
+    "group": "Первичная оценка",
+    "title": "Права недоступны",
+    "when": {
+      "fact": "rights",
+      "op": "eq",
+      "value": "denied"
+    },
+    "then": {
+      "rights_state": "blocked"
+    },
+    "explanation": "Без необходимых прав постановку в выбранных условиях включать нельзя.",
+    "action": "Измените правовые условия или выберите другое произведение."
+  },
+  {
+    "id": "R04",
+    "group": "Первичная оценка",
+    "title": "Бюджет покрывает затраты",
+    "when": {
+      "fact": "budget_required",
+      "op": "le",
+      "ref": "budget_available"
+    },
+    "then": {
+      "funding_state": "ready"
+    },
+    "explanation": "Подтверждённые средства не меньше заявленной полной потребности. Равенство сумм допустимо.",
+    "action": ""
+  },
+  {
+    "id": "R05",
+    "group": "Первичная оценка",
+    "title": "Бюджет недостаточен",
+    "when": {
+      "fact": "budget_available",
+      "op": "lt",
+      "ref": "budget_required"
+    },
+    "then": {
+      "funding_state": "gap"
+    },
+    "explanation": "Заявленные расходы превышают подтверждённые средства.",
+    "action": "Согласуйте дополнительное финансирование или сократите смету, затем повторите оценку."
+  },
+  {
+    "id": "R06",
+    "group": "Первичная оценка",
+    "title": "Сцена готова",
+    "when": {
+      "fact": "stage",
+      "op": "eq",
+      "value": "ready"
+    },
+    "then": {
+      "stage_state": "ready"
+    },
+    "explanation": "Технические требования постановки выполняются на выбранной сцене.",
+    "action": ""
+  },
+  {
+    "id": "R07",
+    "group": "Первичная оценка",
+    "title": "Нужна адаптация сцены",
+    "when": {
+      "fact": "stage",
+      "op": "eq",
+      "value": "adaptable"
+    },
+    "then": {
+      "stage_state": "adaptation"
+    },
+    "explanation": "Адаптация выполнима, но ещё должна быть завершена. Её стоимость уже должна входить в смету.",
+    "action": "Подготовьте и выполните технический план адаптации сцены."
+  },
+  {
+    "id": "R08",
+    "group": "Первичная оценка",
+    "title": "Сцена несовместима",
+    "when": {
+      "fact": "stage",
+      "op": "eq",
+      "value": "incompatible"
+    },
+    "then": {
+      "stage_state": "blocked"
+    },
+    "explanation": "На выбранной сцене и в выбранный период технические требования выполнить невозможно.",
+    "action": "Выберите подходящую сцену, измените техническое решение или период показа."
+  },
+  {
+    "id": "R09",
+    "group": "Первичная оценка",
+    "title": "Команда доступна",
+    "when": {
+      "fact": "cast",
+      "op": "eq",
+      "value": "ready"
+    },
+    "then": {
+      "cast_state": "ready"
+    },
+    "explanation": "Все необходимые исполнители и участники постановки доступны в выбранный период.",
+    "action": ""
+  },
+  {
+    "id": "R10",
+    "group": "Первичная оценка",
+    "title": "Команда подтверждена частично",
+    "when": {
+      "fact": "cast",
+      "op": "eq",
+      "value": "partial"
+    },
+    "then": {
+      "cast_state": "partial"
+    },
+    "explanation": "Часть участников ещё не подтверждена; готовность всей команды не установлена.",
+    "action": "Подтвердите недостающих участников и согласуйте их занятость."
+  },
+  {
+    "id": "R11",
+    "group": "Первичная оценка",
+    "title": "Команду собрать невозможно",
+    "when": {
+      "fact": "cast",
+      "op": "eq",
+      "value": "unavailable"
+    },
+    "then": {
+      "cast_state": "blocked"
+    },
+    "explanation": "Необходимых исполнителей или участников нельзя обеспечить в выбранный период.",
+    "action": "Измените период, состав или постановочное решение, затем проведите новую оценку."
+  },
+  {
+    "id": "R12",
+    "group": "Первичная оценка",
+    "title": "Репетиционного времени достаточно",
+    "when": {
+      "fact": "rehearsal_required",
+      "op": "le",
+      "ref": "rehearsal_available"
+    },
+    "then": {
+      "time_state": "ready"
+    },
+    "explanation": "Число доступных репетиционных дней не меньше потребности по плану.",
+    "action": ""
+  },
+  {
+    "id": "R13",
+    "group": "Первичная оценка",
+    "title": "Репетиционного времени недостаточно",
+    "when": {
+      "fact": "rehearsal_available",
+      "op": "lt",
+      "ref": "rehearsal_required"
+    },
+    "then": {
+      "time_state": "short"
+    },
+    "explanation": "До выбранного периода недостаточно доступных репетиционных дней.",
+    "action": "Перенесите срок включения или согласуйте реалистичный репетиционный график."
+  },
+  {
+    "id": "R14",
+    "group": "Первичная оценка",
+    "title": "Высокий ожидаемый спрос",
+    "when": {
+      "fact": "expected_occupancy",
+      "op": "ge",
+      "value": 70
+    },
+    "then": {
+      "demand_level": "high"
+    },
+    "explanation": "В учебной модели прогноз от 70% включительно относится к высокому спросу.",
+    "action": ""
+  },
+  {
+    "id": "R15",
+    "group": "Первичная оценка",
+    "title": "Умеренный ожидаемый спрос",
+    "when": {
+      "all": [
+        {
+          "fact": "expected_occupancy",
+          "op": "ge",
+          "value": 40
+        },
+        {
+          "fact": "expected_occupancy",
+          "op": "lt",
+          "value": 70
+        }
+      ]
+    },
+    "then": {
+      "demand_level": "moderate"
+    },
+    "explanation": "В учебной модели прогноз от 40% включительно до 70% относится к умеренному спросу.",
+    "action": ""
+  },
+  {
+    "id": "R16",
+    "group": "Первичная оценка",
+    "title": "Низкий ожидаемый спрос",
+    "when": {
+      "fact": "expected_occupancy",
+      "op": "lt",
+      "value": 40
+    },
+    "then": {
+      "demand_level": "low"
+    },
+    "explanation": "Прогноз ниже 40% указывает на риск низкой заполняемости в учебной модели.",
+    "action": "Проверьте обоснование прогноза и обсудите культурную или социальную цель показов при низком спросе."
+  },
+  {
+    "id": "R17",
+    "group": "Первичная оценка",
+    "title": "Нет прогноза спроса",
+    "when": {
+      "fact": "expected_occupancy",
+      "op": "eq",
+      "value": null
+    },
+    "then": {
+      "demand_level": "unknown"
+    },
+    "explanation": "Отсутствующий прогноз не равен нулевому спросу: коммерческий потенциал пока не оценён.",
+    "action": "Подготовьте прогноз по продажам похожих спектаклей или исследованию аудитории."
+  },
+  {
+    "id": "R18",
+    "group": "Первичная оценка",
+    "title": "Сильная художественная концепция",
+    "when": {
+      "fact": "artistic_score",
+      "op": "ge",
+      "value": 4
+    },
+    "then": {
+      "artistic_level": "high"
+    },
+    "explanation": "Оценка 4–5 по принятой шкале означает проработанную или сильную целостную концепцию.",
+    "action": ""
+  },
+  {
+    "id": "R19",
+    "group": "Первичная оценка",
+    "title": "Приемлемая художественная концепция",
+    "when": {
+      "fact": "artistic_score",
+      "op": "eq",
+      "value": 3
+    },
+    "then": {
+      "artistic_level": "acceptable"
+    },
+    "explanation": "Оценка 3 допускает дальнейшее рассмотрение, но замечания художественного совета нужно учесть.",
+    "action": ""
+  },
+  {
+    "id": "R20",
+    "group": "Первичная оценка",
+    "title": "Недостаточно проработанная концепция",
+    "when": {
+      "fact": "artistic_score",
+      "op": "le",
+      "value": 2
+    },
+    "then": {
+      "artistic_level": "low"
+    },
+    "explanation": "Оценка 1–2 означает необходимость существенной переработки до включения в репертуар.",
+    "action": "Доработайте концепцию по замечаниям художественного совета и получите новую оценку."
+  },
+  {
+    "id": "R21",
+    "group": "Первичная оценка",
+    "title": "Постановка восполняет нехватку жанра",
+    "when": {
+      "all": [
+        {
+          "fact": "strategy",
+          "op": "eq",
+          "value": "yes"
+        },
+        {
+          "fact": "genre_balance",
+          "op": "eq",
+          "value": "deficit"
+        }
+      ]
+    },
+    "then": {
+      "repertoire_priority": "high"
+    },
+    "explanation": "Постановка следует направлению театра и закрывает отмеченную репертуарным отделом потребность.",
+    "action": ""
+  },
+  {
+    "id": "R22",
+    "group": "Первичная оценка",
+    "title": "Постановка поддерживает жанровый баланс",
+    "when": {
+      "all": [
+        {
+          "fact": "strategy",
+          "op": "eq",
+          "value": "yes"
+        },
+        {
+          "fact": "genre_balance",
+          "op": "eq",
+          "value": "balanced"
+        }
+      ]
+    },
+    "then": {
+      "repertoire_priority": "normal"
+    },
+    "explanation": "Постановка соответствует направлению театра, а избыток этого жанра не выявлен.",
+    "action": ""
+  },
+  {
+    "id": "R23",
+    "group": "Первичная оценка",
+    "title": "Постановка усиливает избыток жанра",
+    "when": {
+      "all": [
+        {
+          "fact": "strategy",
+          "op": "eq",
+          "value": "yes"
+        },
+        {
+          "fact": "genre_balance",
+          "op": "eq",
+          "value": "excess"
+        }
+      ]
+    },
+    "then": {
+      "repertoire_priority": "low"
+    },
+    "explanation": "Даже при соответствии направлению ещё одна похожая постановка может ухудшить баланс репертуара.",
+    "action": "Обсудите замену похожего спектакля или обоснуйте расширение доли жанра."
+  },
+  {
+    "id": "R24",
+    "group": "Первичная оценка",
+    "title": "Постановка выходит за направление театра",
+    "when": {
+      "fact": "strategy",
+      "op": "eq",
+      "value": "no"
+    },
+    "then": {
+      "repertoire_priority": "outside"
+    },
+    "explanation": "Нехватка жанра сама по себе не оправдывает отступление от художественной политики.",
+    "action": "Получите отдельное решение художественного совета о соответствии замысла задачам театра."
+  },
+  {
+    "id": "R25",
+    "group": "Сводная оценка",
+    "title": "Спрос не устраняет художественные недостатки",
+    "when": {
+      "all": [
+        {
+          "fact": "demand_level",
+          "op": "eq",
+          "value": "high"
+        },
+        {
+          "fact": "artistic_level",
+          "op": "eq",
+          "value": "low"
+        }
+      ]
+    },
+    "then": {
+      "demand_art_conflict": true
+    },
+    "explanation": "Высокая ожидаемая заполняемость не заменяет приемлемую художественную концепцию.",
+    "action": "При доработке сохраните интерес аудитории, но устраните художественные недостатки."
+  },
+  {
+    "id": "R26",
+    "group": "Сводная оценка",
+    "title": "Все ресурсы готовы",
+    "when": {
+      "all": [
+        {
+          "fact": "rights_state",
+          "op": "eq",
+          "value": "ready"
+        },
+        {
+          "fact": "funding_state",
+          "op": "eq",
+          "value": "ready"
+        },
+        {
+          "fact": "stage_state",
+          "op": "eq",
+          "value": "ready"
+        },
+        {
+          "fact": "cast_state",
+          "op": "eq",
+          "value": "ready"
+        },
+        {
+          "fact": "time_state",
+          "op": "eq",
+          "value": "ready"
+        }
+      ]
+    },
+    "then": {
+      "resource_status": "ready"
+    },
+    "explanation": "Одновременно подтверждены права, финансирование, сцена, команда и репетиционное время.",
+    "action": ""
+  },
+  {
+    "id": "R27",
+    "group": "Сводная оценка",
+    "title": "Обнаружено блокирующее препятствие",
+    "when": {
+      "any": [
+        {
+          "fact": "rights_state",
+          "op": "eq",
+          "value": "blocked"
+        },
+        {
+          "fact": "stage_state",
+          "op": "eq",
+          "value": "blocked"
+        },
+        {
+          "fact": "cast_state",
+          "op": "eq",
+          "value": "blocked"
+        }
+      ]
+    },
+    "then": {
+      "resource_status": "blocked"
+    },
+    "explanation": "Недоступные права, несовместимая сцена или недоступная команда блокируют включение в выбранных условиях.",
+    "action": ""
+  },
+  {
+    "id": "R28",
+    "group": "Сводная оценка",
+    "title": "Ресурсы требуют подготовки",
+    "when": {
+      "all": [
+        {
+          "fact": "rights_state",
+          "op": "in",
+          "value": [
+            "ready",
+            "pending"
+          ]
+        },
+        {
+          "fact": "stage_state",
+          "op": "in",
+          "value": [
+            "ready",
+            "adaptation"
+          ]
+        },
+        {
+          "fact": "cast_state",
+          "op": "in",
+          "value": [
+            "ready",
+            "partial"
+          ]
+        },
+        {
+          "fact": "funding_state",
+          "op": "in",
+          "value": [
+            "ready",
+            "gap"
+          ]
+        },
+        {
+          "fact": "time_state",
+          "op": "in",
+          "value": [
+            "ready",
+            "short"
+          ]
+        },
+        {
+          "any": [
+            {
+              "fact": "rights_state",
+              "op": "eq",
+              "value": "pending"
+            },
+            {
+              "fact": "stage_state",
+              "op": "eq",
+              "value": "adaptation"
+            },
+            {
+              "fact": "cast_state",
+              "op": "eq",
+              "value": "partial"
+            },
+            {
+              "fact": "funding_state",
+              "op": "eq",
+              "value": "gap"
+            },
+            {
+              "fact": "time_state",
+              "op": "eq",
+              "value": "short"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "resource_status": "needs_work"
+    },
+    "explanation": "Блокирующих препятствий нет, но хотя бы один ресурс ещё не готов.",
+    "action": ""
+  },
+  {
+    "id": "R29",
+    "group": "Сводная оценка",
+    "title": "Концепция требует переработки",
+    "when": {
+      "fact": "artistic_level",
+      "op": "eq",
+      "value": "low"
+    },
+    "then": {
+      "content_status": "weak"
+    },
+    "explanation": "До новой художественной оценки спрос и репертуарная потребность не дают достаточного основания для включения.",
+    "action": ""
+  },
+  {
+    "id": "R30",
+    "group": "Сводная оценка",
+    "title": "Требуется согласование художественного направления",
+    "when": {
+      "all": [
+        {
+          "fact": "artistic_level",
+          "op": "in",
+          "value": [
+            "high",
+            "acceptable"
+          ]
+        },
+        {
+          "fact": "repertoire_priority",
+          "op": "eq",
+          "value": "outside"
+        }
+      ]
+    },
+    "then": {
+      "content_status": "outside_strategy"
+    },
+    "explanation": "Приемлемая концепция находится за пределами принятого направления и требует отдельного решения.",
+    "action": ""
+  },
+  {
+    "id": "R31",
+    "group": "Сводная оценка",
+    "title": "Требуется обсуждение риска спроса",
+    "when": {
+      "all": [
+        {
+          "fact": "artistic_level",
+          "op": "in",
+          "value": [
+            "high",
+            "acceptable"
+          ]
+        },
+        {
+          "fact": "repertoire_priority",
+          "op": "in",
+          "value": [
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "fact": "demand_level",
+          "op": "eq",
+          "value": "low"
+        }
+      ]
+    },
+    "then": {
+      "content_status": "market_risk"
+    },
+    "explanation": "Приемлемая концепция и соответствие направлению не устраняют риск низкой заполняемости. Это повод для рассмотрения, а не автоматического отказа.",
+    "action": ""
+  },
+  {
+    "id": "R32",
+    "group": "Сводная оценка",
+    "title": "Не хватает данных для содержательной рекомендации",
+    "when": {
+      "all": [
+        {
+          "fact": "artistic_level",
+          "op": "in",
+          "value": [
+            "high",
+            "acceptable"
+          ]
+        },
+        {
+          "fact": "repertoire_priority",
+          "op": "in",
+          "value": [
+            "high",
+            "normal",
+            "low"
+          ]
+        },
+        {
+          "fact": "demand_level",
+          "op": "eq",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": {
+      "content_status": "unknown"
+    },
+    "explanation": "Концепция приемлема и соответствует направлению, но спрос ещё не оценён.",
+    "action": ""
+  },
+  {
+    "id": "R33",
+    "group": "Сводная оценка",
+    "title": "Требуется обсуждение жанрового баланса",
+    "when": {
+      "all": [
+        {
+          "fact": "artistic_level",
+          "op": "in",
+          "value": [
+            "high",
+            "acceptable"
+          ]
+        },
+        {
+          "fact": "repertoire_priority",
+          "op": "eq",
+          "value": "low"
+        },
+        {
+          "fact": "demand_level",
+          "op": "in",
+          "value": [
+            "high",
+            "moderate"
+          ]
+        }
+      ]
+    },
+    "then": {
+      "content_status": "saturated"
+    },
+    "explanation": "Спрос достаточен, однако включение усугубляет отмеченный избыток жанра.",
+    "action": ""
+  },
+  {
+    "id": "R34",
+    "group": "Сводная оценка",
+    "title": "Есть содержательные основания для включения",
+    "when": {
+      "all": [
+        {
+          "fact": "artistic_level",
+          "op": "in",
+          "value": [
+            "high",
+            "acceptable"
+          ]
+        },
+        {
+          "fact": "repertoire_priority",
+          "op": "in",
+          "value": [
+            "high",
+            "normal"
+          ]
+        },
+        {
+          "fact": "demand_level",
+          "op": "in",
+          "value": [
+            "high",
+            "moderate"
+          ]
+        }
+      ]
+    },
+    "then": {
+      "content_status": "suitable"
+    },
+    "explanation": "Концепция приемлема, спрос достаточен, направление соблюдено и избытка жанра нет.",
+    "action": ""
+  },
+  {
+    "id": "R35",
+    "group": "Рекомендация",
+    "title": "Не включать из-за блокирующего препятствия",
+    "when": {
+      "fact": "resource_status",
+      "op": "eq",
+      "value": "blocked"
+    },
+    "then": {
+      "decision": "reject"
+    },
+    "explanation": "Рекомендуется не включать постановку в выбранных условиях: сначала нужно изменить условие, которое делает постановку невозможной.",
+    "action": ""
+  },
+  {
+    "id": "R36",
+    "group": "Рекомендация",
+    "title": "Не включать до переработки концепции",
+    "when": {
+      "all": [
+        {
+          "fact": "resource_status",
+          "op": "in",
+          "value": [
+            "ready",
+            "needs_work"
+          ]
+        },
+        {
+          "fact": "content_status",
+          "op": "eq",
+          "value": "weak"
+        }
+      ]
+    },
+    "then": {
+      "decision": "reject"
+    },
+    "explanation": "Даже при доступных или подготавливаемых ресурсах сначала требуется существенная художественная переработка.",
+    "action": ""
+  },
+  {
+    "id": "R37",
+    "group": "Рекомендация",
+    "title": "Отложить до готовности ресурсов",
+    "when": {
+      "all": [
+        {
+          "fact": "resource_status",
+          "op": "eq",
+          "value": "needs_work"
+        },
+        {
+          "fact": "content_status",
+          "op": "in",
+          "value": [
+            "outside_strategy",
+            "market_risk",
+            "unknown",
+            "saturated",
+            "suitable"
+          ]
+        }
+      ]
+    },
+    "then": {
+      "decision": "defer"
+    },
+    "explanation": "До устранения ресурсных препятствий включение преждевременно. Все содержательные замечания также сохраняются и показаны отдельно.",
+    "action": ""
+  },
+  {
+    "id": "R38",
+    "group": "Рекомендация",
+    "title": "Передать на дополнительное рассмотрение",
+    "when": {
+      "all": [
+        {
+          "fact": "resource_status",
+          "op": "eq",
+          "value": "ready"
+        },
+        {
+          "fact": "content_status",
+          "op": "in",
+          "value": [
+            "outside_strategy",
+            "market_risk",
+            "saturated"
+          ]
+        }
+      ]
+    },
+    "then": {
+      "decision": "review"
+    },
+    "explanation": "Ресурсы готовы, но отступление от направления, низкий спрос или избыток жанра требуют решения художественного совета.",
+    "action": ""
+  },
+  {
+    "id": "R39",
+    "group": "Рекомендация",
+    "title": "Запросить прогноз спроса",
+    "when": {
+      "all": [
+        {
+          "fact": "resource_status",
+          "op": "eq",
+          "value": "ready"
+        },
+        {
+          "fact": "content_status",
+          "op": "eq",
+          "value": "unknown"
+        }
+      ]
+    },
+    "then": {
+      "decision": "collect_data"
+    },
+    "explanation": "При готовых ресурсах и приемлемой концепции итоговая рекомендация откладывается до получения прогноза спроса.",
+    "action": ""
+  },
+  {
+    "id": "R40",
+    "group": "Рекомендация",
+    "title": "Рекомендовать включение в репертуар",
+    "when": {
+      "all": [
+        {
+          "fact": "resource_status",
+          "op": "eq",
+          "value": "ready"
+        },
+        {
+          "fact": "content_status",
+          "op": "eq",
+          "value": "suitable"
+        }
+      ]
+    },
+    "then": {
+      "decision": "include"
+    },
+    "explanation": "В рамках учебной модели выполнены ресурсные, художественные, рыночные и репертуарные условия включения.",
+    "action": ""
+  }
+]
