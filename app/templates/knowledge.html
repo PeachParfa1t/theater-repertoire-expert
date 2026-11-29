@@ -1,12 +1,31 @@
 {% extends "base.html" %}
 {% block title %}База знаний · Репертуар{% endblock %}
 {% block content %}
-<section class="hero compact"><div class="eyebrow">Открытая логика решения</div><h1>База знаний</h1><p class="lead">40 продукционных правил в форме «ЕСЛИ → ТО».<br>Эти же правила использует механизм вывода.</p></section>
-<div class="knowledge-intro panel"><strong>Как читать правила</strong><p>«И» означает одновременное выполнение условий, «ИЛИ» означает выполнение хотя бы одного. Первичные правила оценивают факты, сводные связывают результаты, заключительные формируют рекомендацию. Правила выполняются до тех пор, пока можно получить новые выводы.</p><p class="muted">Границы учебной шкалы спроса: низкий &lt; 40%; умеренный от 40% до &lt; 70%; высокий от 70%. Это допущения модели, которые требуют согласования с театром.</p></div>
-{% for group in ['Первичная оценка', 'Сводная оценка', 'Рекомендация'] %}
-{% set group_rules = rules|selectattr('group', 'equalto', group)|list %}
-<section class="knowledge-section"><div class="section-heading"><h2>{{ group }}</h2><span class="count-label">{{ group_rules|length }} правил</span></div>
-  {% for rule in group_rules %}<article class="panel knowledge-rule" id="{{ rule.id }}"><div class="step-heading"><span class="rule-id">{{ rule.id }}</span><h3>{{ rule.title }}</h3></div><p class="condition"><strong>ЕСЛИ</strong> {{ describe_condition(rule.when) }}</p><div class="conclusion"><strong>ТО</strong> {% for key, value in rule.then.items() %}{{ fact_text(key, value) }}{% endfor %}</div><p>{{ rule.explanation }}</p>{% if rule.action %}<p class="rule-action"><strong>Действие:</strong> {{ rule.action }}</p>{% endif %}</article>{% endfor %}
-</section>
-{% endfor %}
+<h1>База знаний</h1>
+<div class="table-scroll">
+  <table class="knowledge-table">
+    <thead>
+      <tr><th scope="col">Правило</th><th scope="col">Условие и заключение</th></tr>
+    </thead>
+    {% for group in ['Первичная оценка', 'Сводная оценка', 'Рекомендация'] %}
+    <tbody>
+      <tr class="group-row"><th colspan="2">{{ group }}</th></tr>
+      {% for rule in rules if rule.group == group %}
+      <tr id="{{ rule.id }}">
+        <th scope="row">{{ rule.id }}<span class="rule-title">{{ rule.title }}</span></th>
+        <td>
+          <p><strong>ЕСЛИ</strong> {{ describe_condition(rule.when) }}</p>
+          <p><strong>ТО</strong> {% for key, value in rule.then.items() %}{{ fact_text(key, value) }}{% endfor %}</p>
+          <details>
+            <summary>Обоснование</summary>
+            <p>{{ rule.explanation }}</p>
+            {% if rule.action %}<p>{{ rule.action }}</p>{% endif %}
+          </details>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endfor %}
+  </table>
+</div>
 {% endblock %}

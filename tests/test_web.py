@@ -47,7 +47,7 @@ def test_every_rule_is_visible(client):
     text = client.get('/knowledge').get_data(as_text=True)
     for number in range(1, 41):
         assert f'id="R{number:02}"' in text
-    assert text.index('<h2>Сводная оценка') < text.index('<h2>Рекомендация')
+    assert text.index('>Сводная оценка</th>') < text.index('>Рекомендация</th>')
 
 
 @pytest.mark.parametrize('key, value', [

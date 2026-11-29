@@ -1,14 +1,44 @@
-{% macro step_card(step, prefix) %}
-<article class="trace-step" id="{{ prefix }}-{{ step.rule.id }}">
-  <div class="step-heading"><span class="rule-id">{{ step.rule.id }}</span><h4>{{ step.rule.title }}</h4><span class="round">Шаг {{ step.round }}</span></div>
-  <p>{{ step.rule.explanation }}</p>
-  <details class="evidence"><summary>Условия и подтверждающие факты</summary>
-    <p class="condition"><strong>ЕСЛИ</strong> {{ describe_condition(step.rule.when) }}</p>
-    <ul>{% for item in step.evidence %}
-      <li>{{ fact_text(item.condition.fact, item.actual) }}{% if item.condition.ref is defined %}; {{ fact_text(item.condition.ref, item.expected) }}{% endif %}</li>
-    {% endfor %}</ul>
-  </details>
-  <div class="conclusion"><strong>ТО</strong> {% for key, value in step.rule.then.items() %}{{ fact_text(key, value) }}{% endfor %}</div>
-  <div class="sources">{% if step.parents %}Основано на {% for parent in step.parents %}<a href="#{{ prefix }}-{{ parent }}">{{ parent }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% else %}Основано на введённых данных{% endif %}</div>
-</article>
+{% macro trace_table(steps, prefix) %}
+<div class="table-scroll">
+  <table class="trace-table">
+    <thead>
+      <tr><th scope="col">Правило</th><th scope="col">Обоснование и вывод</th></tr>
+    </thead>
+    <tbody>
+      {% for step in steps %}
+      <tr id="{{ prefix }}-{{ step.rule.id }}">
+        <th scope="row">
+          {{ step.rule.id }}
+          <span class="rule-title">{{ step.rule.title }}</span>
+        </th>
+        <td>
+          <p>{{ step.rule.explanation }}</p>
+          <p><strong>{% for key, value in step.rule.then.items() %}{{ fact_text(key, value) }}{% endfor %}</strong></p>
+          <details>
+            <summary>Условия и факты</summary>
+            <p>ЕСЛИ {{ describe_condition(step.rule.when) }}</p>
+            <ul>
+              {% for item in step.evidence %}
+              <li>
+                {{ fact_text(item.condition.fact, item.actual) }}{% if item.condition.ref is defined %}; {{ fact_text(item.condition.ref, item.expected) }}{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </details>
+          <p class="sources">
+            {% if step.parents %}
+              Основания:
+              {% for parent in step.parents %}
+                <a href="#{{ prefix }}-{{ parent }}">{{ parent }}</a>{% if not loop.last %}, {% endif %}
+              {% endfor %}
+            {% else %}
+              Основание: данные анкеты.
+            {% endif %}
+          </p>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endmacro %}
